@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { useId, useState, type ReactNode } from "react";
 import { version } from "../../package.json";
 import { TopBar } from "../components/TopBar";
 import { college } from "../config/college";
@@ -22,12 +22,39 @@ function Sections({ sections }: { sections: Section[] }) {
   );
 }
 
-function LinkRow({ to, label }: { to: string; label: string }) {
+/** A row that opens its text in place; the chevron turns to point down while open. */
+function Expandable({ label, children }: { label: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
   return (
-    <Link className="link-row" to={to}>
-      <span>{label}</span>
-      <Icon name="chevron" size={20} flip />
-    </Link>
+    <div className={`acc ${open ? "is-open" : ""}`}>
+      <button className="acc-head" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+        <span>{label}</span>
+        <span className="acc-chevron">
+          <Icon name="chevron" size={20} flip />
+        </span>
+      </button>
+      <div id={id} className="acc-panel" role="region" inert={!open}>
+        <div className="acc-inner">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function LegalText({ kind }: { kind: "terms" | "privacy" }) {
+  const { state, t } = useApp();
+  return (
+    <div className="acc-body">
+      <p className="muted legal-date">{t.lastUpdated(LEGAL_UPDATED[state.lang])}</p>
+      {legal[state.lang][kind].map((s) => (
+        <section key={s.title}>
+          <h3>{s.title}</h3>
+          {s.body.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </section>
+      ))}
+    </div>
   );
 }
 
@@ -80,9 +107,13 @@ export function About() {
           </a>
         </section>
 
-        <div className="link-list card">
-          <LinkRow to="/terms" label={t.terms} />
-          <LinkRow to="/privacy" label={t.privacy} />
+        <div className="acc-list card">
+          <Expandable label={t.terms}>
+            <LegalText kind="terms" />
+          </Expandable>
+          <Expandable label={t.privacy}>
+            <LegalText kind="privacy" />
+          </Expandable>
         </div>
       </main>
     </>
