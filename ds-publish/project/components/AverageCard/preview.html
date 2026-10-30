@@ -1,0 +1,11 @@
+<!-- @dsCard group="العرض" height=260 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { display: "grid", gap: "16px", maxWidth: "360px" } },
+    h(M.AverageCard, { value: 15.42, delta: 0.8 }),
+    h(M.AverageCard, { label: "معدل الثلاثي 1", value: 9.37, delta: -0.4 })
+  )
+);
+</script>

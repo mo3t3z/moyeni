@@ -1,0 +1,13 @@
+<!-- @dsCard group="الإدخال" height=300 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { maxWidth: "360px", padding: "4px 16px", borderRadius: "var(--radius-xl)", background: "var(--surface-raised)", boxShadow: "var(--shadow-sm)" } },
+    h(M.GradeField, { label: "فرض مراقبة 1", defaultValue: "15" }),
+    h(M.GradeField, { label: "فرض مراقبة 2", defaultValue: "17" }),
+    h(M.GradeField, { label: "فرض تأليفي", weight: 2, defaultValue: "16" }),
+    h(M.GradeField, { label: "شفاهي", defaultValue: "25" })
+  )
+);
+</script>

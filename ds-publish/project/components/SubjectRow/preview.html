@@ -1,0 +1,17 @@
+<!-- @dsCard group="العرض" height=330 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+const rows = [
+  ["الرياضيات", "16.25", "math", "sigma"],
+  ["العلوم الفيزيائية", "15.80", "physics", "atom"],
+  ["العربية", "14.20", "arabic", "book"],
+  ["الفرنسية", "16.75", "french", "letters"],
+  ["الإنجليزية", null, "english", "globe"]
+];
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { display: "grid", gap: "10px", maxWidth: "360px" } },
+    rows.map(([name, average, color, icon]) => h(M.SubjectRow, { key: name, name, average, color, icon, onClick: () => {} }))
+  )
+);
+</script>

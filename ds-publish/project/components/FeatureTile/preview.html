@@ -1,0 +1,13 @@
+<!-- @dsCard group="العرض" height=300 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-raised);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", maxWidth: "360px" } },
+    h(M.FeatureTile, { icon: "calculator", title: "حساب المعدل", subtitle: "احسب معدلك بسهولة" }),
+    h(M.FeatureTile, { icon: "book", title: "المواد", subtitle: "إدارة تقييمات المواد" }),
+    h(M.FeatureTile, { icon: "chart", title: "إحصائيات", subtitle: "رؤية أوضح لتطورك" }),
+    h(M.FeatureTile, { icon: "settings", title: "الإعدادات", subtitle: "تخصيص التطبيق" })
+  )
+);
+</script>

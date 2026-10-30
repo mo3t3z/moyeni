@@ -1,0 +1,12 @@
+<!-- @dsCard group="الأفعال" height=180 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { display: "grid", gap: "16px", maxWidth: "360px", padding: "16px", borderRadius: "var(--radius-xl)", background: "var(--surface-raised)" } },
+    h(M.Switch, { label: "الوضع الليلي" }),
+    h(M.Switch, { label: "الإشعارات", defaultChecked: true }),
+    h(M.Switch, { label: "معفى", disabled: true })
+  )
+);
+</script>

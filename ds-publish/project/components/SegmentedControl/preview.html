@@ -1,0 +1,11 @@
+<!-- @dsCard group="التنقّل" height=150 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { display: "grid", gap: "12px", maxWidth: "360px" } },
+    h(M.SegmentedControl, { ariaLabel: "عرض المواد", options: [{ value: "all", label: "كل المواد" }, { value: "term", label: "حسب الفصول" }] }),
+    h(M.SegmentedControl, { ariaLabel: "الثلاثي", options: [{ value: "1", label: "الثلاثي 1" }, { value: "2", label: "الثلاثي 2" }, { value: "3", label: "الثلاثي 3" }] })
+  )
+);
+</script>

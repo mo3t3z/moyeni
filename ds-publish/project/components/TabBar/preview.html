@@ -1,0 +1,15 @@
+<!-- @dsCard group="التنقّل" height=120 -->
+<div id="root" dir="rtl" style="padding:16px;background:var(--surface-base);font-family:var(--font-sans)"></div>
+<script>
+const h = React.createElement, M = window.Moyeni;
+ReactDOM.createRoot(document.getElementById("root")).render(
+  h("div", { style: { maxWidth: "380px" } },
+    h(M.TabBar, { ariaLabel: "الأقسام", items: [
+      { id: "home", label: "الرئيسية", icon: "home" },
+      { id: "subjects", label: "المواد", icon: "book" },
+      { id: "calc", label: "حساب المعدل", icon: "calculator" },
+      { id: "more", label: "المزيد", icon: "more" }
+    ] })
+  )
+);
+</script>

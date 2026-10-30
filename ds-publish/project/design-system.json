@@ -1,0 +1,43 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Logo": {
+      "files": {
+        "moyeni-logo.svg": { "blob": "875fc251e50bc4b4ae878d0378624293", "name": "moyeni-logo.svg", "size": 6321, "type": "image/svg+xml" },
+        "moyeni-logo-on-dark.svg": { "blob": "48d4b6850bcd662adfb500d47b68bb0e", "name": "moyeni-logo-on-dark.svg", "size": 6321, "type": "image/svg+xml" },
+        "moyeni-mark.svg": { "blob": "b6d2dd8081274a407dee96d12fcf181f", "name": "moyeni-mark.svg", "size": 2305, "type": "image/svg+xml" },
+        "moyeni-mark-on-dark.svg": { "blob": "242be956e8a648a4b30869fc76f3fe2f", "name": "moyeni-mark-on-dark.svg", "size": 2305, "type": "image/svg+xml" },
+        "moyeni-app-icon.svg": { "blob": "43f4de08edab3cf3e80ee113c325cc7c", "name": "moyeni-app-icon.svg", "size": 2444, "type": "image/svg+xml" },
+        "moyeni-app-icon.webp": { "blob": "bdd258412414794f16ba3b46378b93f2", "name": "moyeni-app-icon.webp", "size": 57022, "type": "image/webp" }
+      },
+      "name": "Logo",
+      "order": [
+        "moyeni-logo.svg",
+        "moyeni-logo-on-dark.svg",
+        "moyeni-mark.svg",
+        "moyeni-mark-on-dark.svg",
+        "moyeni-app-icon.svg",
+        "moyeni-app-icon.webp"
+      ],
+      "tile": "l"
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": { "at": "2026-10-30T01:32:33Z", "v": 1 },
+  "docs": { "sections": [] },
+  "groups": ["Logo"],
+  "lastChange": {
+    "at": "2026-10-30T03:45:00Z",
+    "by": "Moetez Ayed",
+    "note": "شعار جديد: العلامة «•/20» (عددك على 20) عوض الأعمدة الثلاثة.",
+    "via": "Claude Code"
+  },
+  "layout": "files",
+  "libraries": [
+    { "name": "react", "version": "18" },
+    { "name": "react-dom", "version": "18" }
+  ],
+  "namespace": "Moyeni",
+  "sections": {},
+  "title": "Moyeni"
+}
