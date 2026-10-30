@@ -77,22 +77,23 @@ export function About() {
         <h3 className="section-title">{t.howItWorks}</h3>
         <Sections sections={legal[lang].howItWorks} />
 
-        <section className="card prose">
-          <h2>{t.coefTable}</h2>
-          <ul className="coef-list">
-            {subjects.map((s) => (
-              <li key={s.id}>
-                <SubjectTile subjectId={s.id} size={28} />
-                <span>{s.label[lang]}</span>
-                <bdi>{s.coef}</bdi>
+        <div className="acc-list card">
+          <Expandable label={t.coefTable}>
+            <ul className="coef-list acc-body">
+              {subjects.map((s) => (
+                <li key={s.id}>
+                  <SubjectTile subjectId={s.id} size={28} />
+                  <span>{s.label[lang]}</span>
+                  <bdi>{s.coef}</bdi>
+                </li>
+              ))}
+              <li className="coef-total">
+                <span>{t.totalCoef}</span>
+                <bdi>{totalCoef}</bdi>
               </li>
-            ))}
-            <li className="coef-total">
-              <span>{t.totalCoef}</span>
-              <bdi>{totalCoef}</bdi>
-            </li>
-          </ul>
-        </section>
+            </ul>
+          </Expandable>
+        </div>
 
         <section className="card prose prose-note">
           <h2>{t.disclaimer}</h2>
