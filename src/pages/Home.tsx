@@ -67,21 +67,14 @@ export function Home() {
           {stages.map((stage) => (
             <Link key={stage.id} className="stage-tile" to={`/select/${stage.id}`}>
               <span className="mo-tile-icon" style={{ width: 40, height: 40 }}>
-                <Icon name="book" size={22} />
+                <Icon name={stage.id === "college" ? "book" : "chart"} size={22} />
               </span>
               <strong>{stage.label[lang]}</strong>
-              <span>{t.collegeSub}</span>
+              <span>{stage.id === "college" ? t.collegeSub : t.lyceeSub}</span>
             </Link>
           ))}
-          <div className="stage-tile is-disabled" aria-disabled>
-            <span className="mo-tile-icon" style={{ width: 40, height: 40 }}>
-              <Icon name="chart" size={22} />
-            </span>
-            <strong>{t.lycee}</strong>
-            <span>{t.lyceeSub}</span>
-            <span className="badge">{t.soon}</span>
-          </div>
-        </div>      </main>
+        </div>
+      </main>
     </>
   );
 }

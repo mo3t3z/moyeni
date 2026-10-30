@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { collegeSubjects } from "../config/college";
+import { lycee } from "../config/lycee";
 import type { Subject } from "../config/types";
-import { fields, format2, parseGrade, subjectAverage, trimesterAverage, type Inputs } from "./calc";
+import { fields, format2, parseGrade, subjectAverage, subjectsFor, trimesterAverage, type Inputs } from "./calc";
 
 const subject = (id: string): Subject => collegeSubjects.find((s) => s.id === id)!;
 
 /** Every field of every subject set to the same grade. */
-function fill(grade: string): Inputs {
+function fill(grade: string, subjects = collegeSubjects): Inputs {
   return Object.fromEntries(
-    collegeSubjects.map((s) => [s.id, { values: Object.fromEntries(fields(s).map((f) => [f.key, grade])) }]),
+    subjects.map((s) => [s.id, { values: Object.fromEntries(fields(s).map((f) => [f.key, grade])) }]),
   );
 }
 
@@ -45,12 +46,21 @@ describe("subjectAverage", () => {
   it("sport: (test1 + test2) / 2", () => {
     expect(subjectAverage(subject("sport"), { values: { test1: "15", test2: "17" } })).toBeCloseTo(16);
   });
-  it("arabic: mean of composition and text", () => {
+  it("arabic: (oral + text + 2·composition) / 4", () => {
     const avg = subjectAverage(subject("arabic"), {
-      values: { "composition.fm": "9", "composition.synth": "12", "text.fm": "15", "text.synth": "15" },
+      values: {
+        "oral.oral": "17",
+        "composition.fm": "9",
+        "composition.synth": "12",
+        "text.fm": "15",
+        "text.synth": "15",
+      },
     });
     // composition = (9 + 24) / 3 = 11, text = 15
-    expect(avg).toBeCloseTo(13);
+    expect(avg).toBeCloseTo((17 + 15 + 11 * 2) / 4);
+  });
+  it("computer: (periodic + synth) / 2", () => {
+    expect(subjectAverage(subject("computer"), { values: { periodic: "14", synth: "11" } })).toBeCloseTo(12.5);
   });
   it("is null while a field is empty", () => {
     expect(subjectAverage(subject("math"), { values: { fm1: "8", synth: "14" } })).toBeNull();
@@ -100,5 +110,62 @@ describe("format2", () => {
     expect(format2(12.345)).toBe("12.35");
     expect(format2(10)).toBe("10.00");
     expect(format2(null)).toBe("—");
+  });
+});
+
+describe("lycée", () => {
+  const level = (id: string) => lycee.levels.find((l) => l.id === id)!;
+
+  it("coefficient totals per level", () => {
+    const totals = Object.fromEntries(
+      lycee.levels.map((l) => [l.id, trimesterAverage(l.subjects, fill("10", l.subjects)).totalCoef]),
+    );
+    expect(totals).toEqual({
+      "1": 22.5,
+      "2-sci": 24.5,
+      "2-ti": 23,
+      "2-eco": 21.5,
+      "2-let": 20,
+      "3-math": 21.5,
+      "3-sci": 23,
+      "3-tech": 21,
+      "3-info": 21,
+      "3-eco": 22.5,
+      "3-let": 18,
+      "4-math": 15,
+      "4-sci": 17,
+      "4-tech": 17,
+      "4-info": 17,
+      "4-eco": 19.5,
+      "4-let": 20,
+    });
+  });
+  it("bac english: no contrôle in the 3rd trimester", () => {
+    const english = (tr: string) => subjectsFor(level("4-sci"), tr).find((s) => s.id === "english")!;
+    const values = { fm: "4", oral: "16", synth: "13" };
+    expect(subjectAverage(english("1"), { values })).toBeCloseTo((4 + 16 + 13 * 2) / 4);
+    expect(subjectAverage(english("3"), { values })).toBeCloseTo((16 + 13 * 2) / 3);
+    expect(fields(english("3")).map((f) => f.key)).toEqual(["oral", "synth"]);
+  });
+  it("lettres history: (oral×0.5 + contrôle + synthèse×2) / 3.5", () => {
+    const history = level("4-let").subjects.find((s) => s.id === "history")!;
+    expect(subjectAverage(history, { values: { oral: "17", fm: "10", synth: "12" } })).toBeCloseTo(
+      (17 * 0.5 + 10 + 24) / 3.5,
+    );
+  });
+  it("arabic 1ère: (langue + oral + composition×2) / 4", () => {
+    const arabic = level("1").subjects.find((s) => s.id === "arabic")!;
+    const values = {
+      "language.fm": "8",
+      "language.synth": "11", // langue 10
+      "oral.oral": "14",
+      "composition.fm": "12",
+      "composition.synth": "15", // composition 14
+    };
+    expect(subjectAverage(arabic, { values })).toBeCloseTo((10 + 14 + 14 * 2) / 4);
+  });
+  it("informatique: (évaluations périodiques + synthèse) / 2", () => {
+    const computer = level("2-sci").subjects.find((s) => s.id === "computer")!;
+    expect(subjectAverage(computer, { values: { periodic: "16", synth: "10" } })).toBe(13);
   });
 });

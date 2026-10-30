@@ -1,10 +1,11 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
 import type { Lang, Stage } from "./config/types";
 import { college } from "./config/college";
+import { lycee } from "./config/lycee";
 import { strings, type Strings } from "./i18n/strings";
 import { emptySaved, load, save, type Last, type Saved } from "./storage/store";
 
-export const stages: Stage[] = [college];
+export const stages: Stage[] = [college, lycee];
 
 type Action =
   | { type: "lang"; lang: Lang }

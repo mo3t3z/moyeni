@@ -50,7 +50,10 @@ export function SubjectCard({ subject, input, onValue, onFlag }: Props) {
       {subject.parts
         ? subject.parts.map((part) => (
             <div key={part.id}>
-              <p className="part-title">{part.label[lang]}</p>
+              <p className="part-title">
+                {part.label[lang]}
+                {part.weight && part.weight !== 1 ? <bdi> ×{part.weight}</bdi> : null}
+              </p>
               {renderFields(part.assessments, `${part.id}.`)}
             </div>
           ))

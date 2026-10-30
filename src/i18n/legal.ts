@@ -20,7 +20,7 @@ const ar: LegalTexts = {
       title: "معدل المادة",
       body: [
         "كل مادة عندها فروضها ووزن كل فرض، كيما في بطاقة الأعداد. مثلاً في الرياضيات: (فرض مراقبة 1 + فرض مراقبة 2 + 2 × فرض تأليفي) ÷ 4.",
-        "في العربية، الإنشاء ودراسة النص يتحسبو كل واحد وحدو، ومعدل المادة هو معدلهم.",
+        "في العربية، الإنشاء ودراسة النص يتحسبو كل واحد وحدو، ومعدل المادة هو (الشفوي + دراسة النص + 2 × الإنشاء) ÷ 4.",
       ],
     },
     {
@@ -120,7 +120,7 @@ const fr: LegalTexts = {
       title: "Moyenne d'une matière",
       body: [
         "Chaque matière a ses devoirs et leur poids, comme sur le bulletin. Par exemple en mathématiques : (devoir de contrôle 1 + devoir de contrôle 2 + 2 × devoir de synthèse) ÷ 4.",
-        "En arabe, la rédaction et l'étude de texte sont calculées séparément ; la moyenne de la matière est leur moyenne.",
+        "En arabe, la rédaction et l'étude de texte sont calculées séparément ; la moyenne de la matière est (oral + étude de texte + 2 × rédaction) ÷ 4.",
       ],
     },
     {

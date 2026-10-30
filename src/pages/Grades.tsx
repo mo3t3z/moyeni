@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { SubjectCard } from "../components/SubjectCard";
 import { StorageNotice, TopBar } from "../components/TopBar";
-import { format2, trimesterAverage } from "../engine/calc";
+import { format2, subjectsFor, trimesterAverage } from "../engine/calc";
 import { gradesKey } from "../storage/store";
 import { findLevel, useApp } from "../state";
 import { buttonClass } from "../ui/components";
@@ -21,14 +21,15 @@ export function Grades() {
   if (!valid) return <Navigate to="/" replace />;
   const { stage, level } = found;
   const inputs = state.grades[key] ?? {};
-  const result = trimesterAverage(level.subjects, inputs);
+  const subjects = subjectsFor(level, trimester);
+  const result = trimesterAverage(subjects, inputs);
 
   return (
     <>
       <TopBar title={`${level.label[state.lang]} · ${t.trimesterN(trimester)}`} back={`/select/${stage.id}`} />
       <main className="page page-with-bar">
         <StorageNotice />
-        {level.subjects.map((subject) => (
+        {subjects.map((subject) => (
           <SubjectCard
             key={subject.id}
             subject={subject}

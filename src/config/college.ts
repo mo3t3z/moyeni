@@ -1,46 +1,23 @@
-import type { Assessment, Level, Stage, Subject } from "./types";
-
-// Reusable assessments. The weight is the multiplier in the trimester formula.
-const fm = (id = "fm", n?: number): Assessment => ({
-  id,
-  label: n
-    ? { ar: `فرض مراقبة ${n}`, fr: `Devoir de contrôle ${n}` }
-    : { ar: "فرض مراقبة", fr: "Devoir de contrôle" },
-  weight: 1,
-});
-const synth = (weight = 2): Assessment => ({
-  id: "synth",
-  label: { ar: "فرض تأليفي", fr: "Devoir de synthèse" },
-  weight,
-});
-const oral = (weight = 1): Assessment => ({
-  id: "oral",
-  label: { ar: "شفاهي", fr: "Oral" },
-  weight,
-});
-const tp: Assessment = {
-  id: "tp",
-  label: { ar: "أشغال تطبيقية", fr: "Travaux pratiques" },
-  weight: 1,
-};
-
-// (devoir de contrôle + oral + synthèse×2) / 4
-const fmOralSynth = (): Assessment[] => [fm(), oral(), synth()];
+import { activities, fm, fmOralSynth, oral, periodic, sportTests, synth, tp } from "./assessments";
+import type { Level, Stage, Subject } from "./types";
 
 export const collegeSubjects: Subject[] = [
   {
     id: "arabic",
     label: { ar: "العربية", fr: "Arabe" },
     coef: 4,
+    // (oral + étude de texte + rédaction×2) / 4, each written part being (contrôle + synthèse×2) / 3
     parts: [
-      {
-        id: "composition",
-        label: { ar: "الإنشاء", fr: "Rédaction" },
-        assessments: [fm(), synth()],
-      },
+      { id: "oral", label: { ar: "الشفوي", fr: "Oral" }, assessments: [oral()] },
       {
         id: "text",
         label: { ar: "دراسة النص", fr: "Étude de texte" },
+        assessments: [fm(), synth()],
+      },
+      {
+        id: "composition",
+        label: { ar: "الإنشاء", fr: "Rédaction" },
+        weight: 2,
         assessments: [fm(), synth()],
       },
     ],
@@ -103,7 +80,8 @@ export const collegeSubjects: Subject[] = [
     id: "computer",
     label: { ar: "الإعلامية", fr: "Informatique" },
     coef: 1,
-    assessments: [tp, synth()],
+    // (évaluations périodiques + synthèse) / 2
+    assessments: [periodic, synth(1)],
   },
   {
     id: "technology",
@@ -111,7 +89,7 @@ export const collegeSubjects: Subject[] = [
     coef: 1,
     assessments: [
       fm(),
-      { id: "activities", label: { ar: "أنشطة مختلفة", fr: "Activités diverses" }, weight: 1 },
+      activities,
       synth(),
     ],
   },
@@ -144,16 +122,14 @@ export const collegeSubjects: Subject[] = [
     id: "sport",
     label: { ar: "التربية البدنية", fr: "Éducation physique" },
     coef: 1,
-    assessments: [
-      { id: "test1", label: { ar: "اختبار 1", fr: "Épreuve 1" }, weight: 1 },
-      { id: "test2", label: { ar: "اختبار 2", fr: "Épreuve 2" }, weight: 1 },
-    ],
+    assessments: sportTests,
   },
 ];
 
 const level = (id: string, ar: string, fr: string): Level => ({
   id,
   label: { ar, fr },
+  short: { ar: `${id} أساسي`, fr: `${id}ème` },
   subjects: collegeSubjects,
 });
 

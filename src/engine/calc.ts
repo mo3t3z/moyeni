@@ -1,4 +1,4 @@
-import type { Assessment, Subject, SubjectPart } from "../config/types";
+import type { Assessment, Level, Subject, SubjectPart } from "../config/types";
 
 /** Raw user input for one subject. Values stay strings so typing "13," isn't lost. */
 export interface SubjectInput {
@@ -8,6 +8,16 @@ export interface SubjectInput {
 }
 
 export type Inputs = Record<string, SubjectInput | undefined>;
+
+/** The level's subjects with only the assessments held in that trimester. */
+export function subjectsFor(level: Level, trimester: string): Subject[] {
+  const held = (list: Assessment[]) => list.filter((a) => !a.skipIn?.includes(trimester));
+  return level.subjects.map((s) => ({
+    ...s,
+    assessments: s.assessments && held(s.assessments),
+    parts: s.parts?.map((p) => ({ ...p, assessments: held(p.assessments) })),
+  }));
+}
 
 export interface Field {
   /** "synth" for flat subjects, "composition.synth" for subjects with parts */
@@ -61,11 +71,16 @@ function weightedMean(assessments: Assessment[], value: (a: Assessment) => numbe
 export function subjectAverage(subject: Subject, input: SubjectInput | undefined): number | null {
   const values = input?.values ?? {};
   if (subject.parts) {
-    const parts = subject.parts.map((part) =>
-      weightedMean(part.assessments, (a) => parseGrade(values[`${part.id}.${a.id}`])),
-    );
-    if (parts.some((p) => p === null)) return null;
-    return (parts as number[]).reduce((s, p) => s + p, 0) / parts.length;
+    let sum = 0;
+    let weights = 0;
+    for (const part of subject.parts) {
+      const avg = weightedMean(part.assessments, (a) => parseGrade(values[`${part.id}.${a.id}`]));
+      if (avg === null) return null;
+      const weight = part.weight ?? 1;
+      sum += avg * weight;
+      weights += weight;
+    }
+    return sum / weights;
   }
   return weightedMean(subject.assessments ?? [], (a) => parseGrade(values[a.id]));
 }

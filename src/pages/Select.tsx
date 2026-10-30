@@ -4,6 +4,8 @@ import { TopBar } from "../components/TopBar";
 import { gradesKey } from "../storage/store";
 import { stages, useApp } from "../state";
 import { Button, ConfirmDialog, SegmentedControl } from "../ui/components";
+import { Icon } from "../ui/Icon";
+import { sectionIcon } from "../ui/subjectLook";
 
 const TRIMESTERS = ["1", "2", "3"];
 
@@ -20,6 +22,15 @@ export function Select() {
   if (!stage) return <Navigate to="/" replace />;
   const lang = state.lang;
   const key = gradesKey(stage.id, level, trimester);
+  // year first; when that year has several sections (2ème, 3ème, bac), a section tile picks the level
+  const current = stage.levels.find((lv) => lv.id === level) ?? stage.levels[0];
+  const ofYear = (year: string) => stage.levels.filter((lv) => lv.short.fr === year);
+  const years = stage.levels.filter((lv, i, all) => all.findIndex((o) => o.short.fr === lv.short.fr) === i);
+  const sections = ofYear(current.short.fr);
+  const pickYear = (id: string) => {
+    const levels = ofYear(stage.levels.find((lv) => lv.id === id)!.short.fr);
+    setLevel((levels.find((lv) => lv.section?.id === current.section?.id) ?? levels[0]).id);
+  };
   const hasData = Boolean(state.grades[key]);
 
   const start = () => {
@@ -35,10 +46,37 @@ export function Select() {
           <p className="field-label">{t.level}</p>
           <SegmentedControl
             ariaLabel={t.level}
-            value={level}
-            onChange={setLevel}
-            options={stage.levels.map((lv) => ({ value: lv.id, label: t.levelShort(lv.id) }))}
+            value={sections[0].id}
+            onChange={pickYear}
+            options={years.map((lv) => ({ value: lv.id, label: lv.short[lang] }))}
           />
+
+          {sections.length > 1 && (
+            <>
+              <p className="field-label">{t.section}</p>
+              <div className="track-grid" role="radiogroup" aria-label={t.section}>
+                {sections.map((lv) => {
+                  const on = lv.id === current.id;
+                  return (
+                    <button
+                      key={lv.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={on}
+                      aria-label={lv.section!.label[lang]}
+                      className={`track-tile ${on ? "is-on" : ""}`}
+                      onClick={() => setLevel(lv.id)}
+                    >
+                      <span className="track-icon" aria-hidden>
+                        <Icon name={sectionIcon[lv.section!.id] ?? "book"} size={20} />
+                      </span>
+                      <strong>{lv.section!.label[lang]}</strong>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
+          )}
 
           <p className="field-label">{t.trimester}</p>
           <SegmentedControl
