@@ -18,7 +18,9 @@ export function Home() {
       <header className="home-head">
         <div className="home-head-inner">
           <div className="home-brand">
-            <span />
+            <Link to="/about" className="head-icon-btn" aria-label={t.about}>
+              <Icon name="info" size={20} />
+            </Link>
             <img src="./moyeni-logo-on-dark.svg" alt="moyeni" className="home-logo" />
             <LangButton />
           </div>

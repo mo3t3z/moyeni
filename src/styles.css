@@ -555,8 +555,9 @@ a {
   gap: var(--space-5);
 }
 
-/* logo stays centred whatever the language direction; the language button takes the end column */
+/* fixed physical layout whatever the language: About left, logo centre, language right */
 .home-brand {
+  direction: ltr;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -565,6 +566,26 @@ a {
 
 .home-brand .lang-btn {
   justify-self: end;
+}
+
+.head-icon-btn {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+  color: var(--on-deep);
+}
+
+.head-icon-btn:active {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.head-icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .home-logo {
