@@ -13,7 +13,7 @@ export function Result() {
   const navigate = useNavigate();
   const [confirming, setConfirming] = useState(false);
   const { stage: stageId = "", level: levelId = "", trimester = "" } = useParams();
-  const found = findLevel(state, stageId, levelId);
+  const found = findLevel(stageId, levelId);
 
   if (!found || !["1", "2", "3"].includes(trimester)) return <Navigate to="/" replace />;
   const { stage, level } = found;
