@@ -15,11 +15,18 @@ export function LangButton() {
 export function TopBar({ title, back }: { title: string; back?: string }) {
   const { t } = useApp();
   const navigate = useNavigate();
+  // Back follows the path the user took. When this screen is the first entry of the
+  // app's history (opened directly), `back` replaces it so Back never loops.
+  const goBack = () => {
+    const idx = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (idx > 0) navigate(-1);
+    else navigate(back!, { replace: true });
+  };
 
   return (
     <header className="topbar">
       {back ? (
-        <button className="icon-btn" aria-label={t.back} onClick={() => navigate(back)}>
+        <button className="icon-btn" aria-label={t.back} onClick={goBack}>
           <Icon name="back" flip />
         </button>
       ) : (

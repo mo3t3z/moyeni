@@ -1006,20 +1006,6 @@ a.stage-tile:active {
   font-size: 12px;
 }
 
-.home-footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-1) var(--space-4);
-  margin-top: var(--space-4);
-  font-size: 12px;
-}
-
-.home-footer a {
-  color: var(--ink-muted);
-  padding-block: var(--space-2);
-}
-
 .modal-backdrop {
   position: fixed;
   inset: 0;

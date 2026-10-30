@@ -81,14 +81,7 @@ export function Home() {
             <span>{t.lyceeSub}</span>
             <span className="badge">{t.soon}</span>
           </div>
-        </div>
-
-        <nav className="home-footer">
-          <Link to="/about">{t.about}</Link>
-          <Link to="/terms">{t.terms}</Link>
-          <Link to="/privacy">{t.privacy}</Link>
-        </nav>
-      </main>
+        </div>      </main>
     </>
   );
 }
