@@ -10,7 +10,7 @@ import { buttonClass } from "../ui/components";
 export function Grades() {
   const { state, dispatch, t } = useApp();
   const { stage: stageId = "", level: levelId = "", trimester = "" } = useParams();
-  const found = findLevel(stageId, levelId);
+  const found = findLevel(state, stageId, levelId);
   const valid = found && ["1", "2", "3"].includes(trimester);
   const key = gradesKey(stageId, levelId, trimester);
 

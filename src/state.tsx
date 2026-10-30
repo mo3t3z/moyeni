@@ -1,18 +1,22 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, type ReactNode } from "react";
-import type { Lang, Stage } from "./config/types";
+import type { CustomSubject, Lang, Stage } from "./config/types";
 import { college } from "./config/college";
+import { customStage } from "./config/custom";
 import { lycee } from "./config/lycee";
 import { strings, type Strings } from "./i18n/strings";
 import { emptySaved, load, save, type Last, type Saved } from "./storage/store";
 
-export const stages: Stage[] = [college, lycee];
+/** The fixed stages, then the one holding the subjects the user added. */
+export const stagesFor = (state: Saved): Stage[] => [college, lycee, customStage(state.custom)];
 
 type Action =
   | { type: "lang"; lang: Lang }
   | { type: "last"; last: Last }
   | { type: "value"; key: string; subject: string; field: string; raw: string }
   | { type: "flag"; key: string; subject: string; flag: "exempt" | "notTaught"; on: boolean }
-  | { type: "clear"; key: string };
+  | { type: "clear"; key: string }
+  | { type: "addCustom"; subject: CustomSubject }
+  | { type: "removeCustom"; id: string };
 
 function reducer(state: Saved, action: Action): Saved {
   switch (action.type) {
@@ -34,6 +38,10 @@ function reducer(state: Saved, action: Action): Saved {
       const subject = { ...inputs[action.subject], [action.flag]: action.on };
       return { ...state, grades: { ...state.grades, [action.key]: { ...inputs, [action.subject]: subject } } };
     }
+    case "addCustom":
+      return { ...state, custom: [...state.custom, action.subject] };
+    case "removeCustom":
+      return { ...state, custom: state.custom.filter((s) => s.id !== action.id) };
     case "clear": {
       const grades = { ...state.grades };
       delete grades[action.key];
@@ -80,8 +88,8 @@ export function useApp(): AppContext {
   return ctx;
 }
 
-export function findLevel(stageId?: string, levelId?: string) {
-  const stage = stages.find((s) => s.id === stageId);
+export function findLevel(state: Saved, stageId?: string, levelId?: string) {
+  const stage = stagesFor(state).find((s) => s.id === stageId);
   const level = stage?.levels.find((l) => l.id === levelId);
   return stage && level ? { stage, level } : null;
 }

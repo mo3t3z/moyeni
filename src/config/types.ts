@@ -2,6 +2,17 @@ export type Lang = "ar" | "fr";
 
 export type Localized = Record<Lang, string>;
 
+/** How a user-added subject's average is computed. */
+export type CustomKind = "average" | "fmSynth" | "fmOralSynth";
+
+/** A subject the user added, with their own coefficient. */
+export interface CustomSubject {
+  id: string;
+  name: string;
+  coef: number;
+  kind: CustomKind;
+}
+
 export interface Assessment {
   id: string;
   label: Localized;
@@ -41,7 +52,7 @@ export interface Level {
 }
 
 export interface Stage {
-  id: "college" | "lycee";
+  id: "college" | "lycee" | "custom";
   label: Localized;
   levels: Level[];
 }

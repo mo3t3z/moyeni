@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { collegeSubjects } from "../config/college";
+import { customStage } from "../config/custom";
 import { lycee } from "../config/lycee";
 import type { Subject } from "../config/types";
 import { fields, format2, parseGrade, subjectAverage, subjectsFor, trimesterAverage, type Inputs } from "./calc";
@@ -167,5 +168,22 @@ describe("lycée", () => {
   it("informatique: (évaluations périodiques + synthèse) / 2", () => {
     const computer = level("2-sci").subjects.find((s) => s.id === "computer")!;
     expect(subjectAverage(computer, { values: { periodic: "16", synth: "10" } })).toBe(13);
+  });
+});
+
+describe("custom subjects", () => {
+  const stage = customStage([
+    { id: "c1", name: "Robotique", coef: 2, kind: "average" },
+    { id: "c2", name: "Théâtre", coef: 1.5, kind: "fmSynth" },
+  ]);
+  const subjects = stage.levels[0].subjects;
+
+  it("uses the coefficients the user gave", () => {
+    const result = trimesterAverage(subjects, {
+      c1: { values: { avg: "16" } },
+      c2: { values: { fm: "10", synth: "13" } }, // 12
+    });
+    expect(result.totalCoef).toBe(3.5);
+    expect(result.average).toBeCloseTo((16 * 2 + 12 * 1.5) / 3.5);
   });
 });

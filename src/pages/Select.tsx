@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { TopBar } from "../components/TopBar";
 import { gradesKey } from "../storage/store";
-import { stages, useApp } from "../state";
+import { CustomSubjects } from "../components/CustomSubjects";
+import { stagesFor, useApp } from "../state";
 import { Button, ConfirmDialog, SegmentedControl } from "../ui/components";
 import { Icon } from "../ui/Icon";
 import { sectionIcon } from "../ui/subjectLook";
@@ -13,7 +14,7 @@ export function Select() {
   const { state, dispatch, t } = useApp();
   const navigate = useNavigate();
   const { stage: stageId } = useParams();
-  const stage = stages.find((s) => s.id === stageId);
+  const stage = stagesFor(state).find((s) => s.id === stageId);
   const last = state.last?.stage === stageId ? state.last : undefined;
   const [level, setLevel] = useState(last?.level ?? stage?.levels[0].id ?? "");
   const [trimester, setTrimester] = useState(last?.trimester ?? "1");
@@ -32,6 +33,8 @@ export function Select() {
     setLevel((levels.find((lv) => lv.section?.id === current.section?.id) ?? levels[0]).id);
   };
   const hasData = Boolean(state.grades[key]);
+  // "Mes matières": the subject list replaces the year and section choice
+  const custom = stage.id === "custom";
 
   const start = () => {
     dispatch({ type: "last", last: { stage: stage.id, level, trimester } });
@@ -42,16 +45,21 @@ export function Select() {
     <>
       <TopBar title={stage.label[lang]} back="/" />
       <main className="page">
+        {custom && <CustomSubjects />}
         <section className="card select-card">
-          <p className="field-label">{t.level}</p>
-          <SegmentedControl
-            ariaLabel={t.level}
-            value={sections[0].id}
-            onChange={pickYear}
-            options={years.map((lv) => ({ value: lv.id, label: lv.short[lang] }))}
-          />
+          {!custom && (
+            <>
+              <p className="field-label">{t.level}</p>
+              <SegmentedControl
+                ariaLabel={t.level}
+                value={sections[0].id}
+                onChange={pickYear}
+                options={years.map((lv) => ({ value: lv.id, label: lv.short[lang] }))}
+              />
+            </>
+          )}
 
-          {sections.length > 1 && (
+          {!custom && sections.length > 1 && (
             <>
               <p className="field-label">{t.section}</p>
               <div className="track-grid" role="radiogroup" aria-label={t.section}>
@@ -88,7 +96,7 @@ export function Select() {
           {hasData && <p className="saved-hint">● {t.savedHint}</p>}
         </section>
 
-        <Button lg block icon="calculator" onClick={start}>
+        <Button lg block icon="calculator" onClick={start} disabled={custom && current.subjects.length === 0}>
           {t.start}
         </Button>
         {hasData && (
