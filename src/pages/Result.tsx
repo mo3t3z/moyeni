@@ -5,7 +5,7 @@ import { format2, isExcluded } from "../engine/calc";
 import { deltaFromPrevious, resultFor } from "../results";
 import { gradesKey } from "../storage/store";
 import { findLevel, useApp } from "../state";
-import { AverageCard, Button, buttonClass, SubjectTile } from "../ui/components";
+import { AverageCard, Button, buttonClass, ConfirmDialog, SubjectTile } from "../ui/components";
 import { Icon } from "../ui/Icon";
 
 export function Result() {
@@ -84,19 +84,13 @@ export function Result() {
       </main>
 
       {confirming && (
-        <div className="modal-backdrop" onClick={() => setConfirming(false)}>
-          <div className="modal card" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
-            <p>{t.clearConfirm}</p>
-            <div className="actions">
-              <Button variant="secondary" onClick={() => setConfirming(false)}>
-                {t.cancel}
-              </Button>
-              <Button variant="danger" onClick={clear}>
-                {t.confirm}
-              </Button>
-            </div>
-          </div>
-        </div>
+        <ConfirmDialog
+          message={t.clearConfirm}
+          confirmLabel={t.confirm}
+          cancelLabel={t.cancel}
+          onConfirm={clear}
+          onCancel={() => setConfirming(false)}
+        />
       )}
     </>
   );

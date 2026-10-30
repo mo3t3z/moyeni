@@ -26,7 +26,8 @@ export function TopBar({ title, back }: { title: string; back?: string }) {
         <span className="icon-btn-spacer" />
       )}
       <h1 className="topbar-title">{title}</h1>
-      <LangButton />
+      {/* the language switch lives on the home screen only; the spacer keeps the title centred */}
+      <span className="icon-btn-spacer" />
     </header>
   );
 }

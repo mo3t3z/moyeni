@@ -555,7 +555,7 @@ a {
   gap: var(--space-5);
 }
 
-/* fixed physical layout whatever the language: About left, logo centre, language right */
+/* fixed physical layout whatever the language: language left, logo centre, About right */
 .home-brand {
   direction: ltr;
   display: grid;
@@ -565,11 +565,11 @@ a {
 }
 
 .home-brand .lang-btn {
-  justify-self: end;
+  justify-self: start;
 }
 
 .head-icon-btn {
-  justify-self: start;
+  justify-self: end;
   display: grid;
   place-items: center;
   width: 40px;

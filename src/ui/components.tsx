@@ -147,6 +147,32 @@ export function Switch({ label, checked, onChange }: SwitchProps) {
   );
 }
 
+interface ConfirmDialogProps {
+  message: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  onConfirm: () => void;
+  onCancel: () => void;
+}
+
+export function ConfirmDialog({ message, confirmLabel, cancelLabel, onConfirm, onCancel }: ConfirmDialogProps) {
+  return (
+    <div className="modal-backdrop" onClick={onCancel}>
+      <div className="modal card" role="dialog" aria-modal onClick={(e) => e.stopPropagation()}>
+        <p>{message}</p>
+        <div className="actions">
+          <Button variant="secondary" onClick={onCancel}>
+            {cancelLabel}
+          </Button>
+          <Button variant="danger" onClick={onConfirm}>
+            {confirmLabel}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 interface AverageCardProps {
   label: string;
   /** already rounded display string, or null */

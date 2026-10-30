@@ -3,7 +3,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import { TopBar } from "../components/TopBar";
 import { gradesKey } from "../storage/store";
 import { stages, useApp } from "../state";
-import { Button, SegmentedControl } from "../ui/components";
+import { Button, ConfirmDialog, SegmentedControl } from "../ui/components";
 
 const TRIMESTERS = ["1", "2", "3"];
 
@@ -15,10 +15,12 @@ export function Select() {
   const last = state.last?.stage === stageId ? state.last : undefined;
   const [level, setLevel] = useState(last?.level ?? stage?.levels[0].id ?? "");
   const [trimester, setTrimester] = useState(last?.trimester ?? "1");
+  const [confirming, setConfirming] = useState(false);
 
   if (!stage) return <Navigate to="/" replace />;
   const lang = state.lang;
-  const hasData = Boolean(state.grades[gradesKey(stage.id, level, trimester)]);
+  const key = gradesKey(stage.id, level, trimester);
+  const hasData = Boolean(state.grades[key]);
 
   const start = () => {
     dispatch({ type: "last", last: { stage: stage.id, level, trimester } });
@@ -51,7 +53,25 @@ export function Select() {
         <Button lg block icon="calculator" onClick={start}>
           {t.start}
         </Button>
+        {hasData && (
+          <Button variant="danger" block icon="trash" onClick={() => setConfirming(true)}>
+            {t.clear}
+          </Button>
+        )}
       </main>
+
+      {confirming && (
+        <ConfirmDialog
+          message={t.clearConfirm}
+          confirmLabel={t.confirm}
+          cancelLabel={t.cancel}
+          onConfirm={() => {
+            dispatch({ type: "clear", key });
+            setConfirming(false);
+          }}
+          onCancel={() => setConfirming(false)}
+        />
+      )}
     </>
   );
 }
